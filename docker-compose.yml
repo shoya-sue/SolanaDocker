@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  solana-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: solana-development
+    image: solana-dev:latest
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./workspace:/home/solana/workspace
+    working_dir: /home/solana/workspace
+    command: /bin/bash
